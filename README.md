@@ -2,6 +2,8 @@
 
 **Mide el tiempo de tu armado. Del toque del armador al remate o al cruce de la antena, 100 % offline y desde tu móvil.**
 
+[![Descargar APK](https://img.shields.io/badge/Descargar-APK-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Eliias1177/EntreToques/releases/latest/download/EntreToques.apk)
+
 ## ¿Qué es EntreToques?
 
 **EntreToques** es una aplicación móvil nativa para Android diseñada para analizar videos de jugadas de voleibol de forma totalmente local en el dispositivo. Detecta automáticamente la posición del balón cuadro a cuadro, traza su trayectoria parabólica y calcula el tiempo exacto del armado (desde el contacto del armador hasta el remate o cruce de antena), entregando además los fotogramas clave de cada contacto.
