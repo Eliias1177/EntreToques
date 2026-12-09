@@ -1,0 +1,65 @@
+name: Build & Release Android APK
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    name: Compilar APK de EntreToques
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar código del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Configurar Flutter (para reconstruir assets web si aplica)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Compilar interfaz Flutter Web y empaquetar assets
+        working-directory: ./EntreToques
+        run: |
+          cd ui
+          flutter pub get
+          python3 tool/build_ui.py
+
+      - name: Dar permisos de ejecución a Gradle
+        working-directory: ./EntreToques
+        run: chmod +x gradlew
+
+      - name: Compilar APK Release
+        working-directory: ./EntreToques
+        run: ./gradlew assembleRelease
+
+      - name: Renombrar APK con nombre estándar
+        run: |
+          APK_PATH=$(find EntreToques/app/build/outputs/apk/release -name "*.apk" | head -n 1)
+          cp "$APK_PATH" EntreToques.apk
+
+      - name: Publicar Release en GitHub
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: EntreToques v1.0.${{ github.run_number }}
+          make_latest: true
+          files: |
+            EntreToques.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,25 @@
+name: entretoques_ui
+description: Interfaz móvil del analizador EntreToques.
+publish_to: none
+version: 1.1.0+2
+environment:
+  sdk: ">=3.8.0 <4.0.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  web: ^1.1.1
+flutter:
+  uses-material-design: true
+  assets:
+    - media/ball.png
+    - media/Roboto_LICENSE.txt
+  fonts:
+    - family: Cancha
+      fonts:
+        - asset: media/Roboto-Regular.ttf
+        - asset: media/Roboto-Medium.ttf
+          weight: 500
+        - asset: media/Roboto-Bold.ttf
+          weight: 700
