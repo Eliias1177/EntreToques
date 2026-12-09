@@ -1,4 +1,4 @@
-name: Build & Release Android & iOS
+name: Build & Release Android
 
 on:
   push:
@@ -56,48 +56,9 @@ jobs:
           name: android-apk
           path: EntreToques.apk
 
-  build-ios:
-    name: Compilar EntreToques.ipa
-    runs-on: macos-latest
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          channel: 'stable'
-
-      - name: Build unsigned iOS IPA
-        run: |
-          PUBSPEC_FILE=$(find . -maxdepth 4 -name "pubspec.yaml" | head -n 1)
-          UI_DIR=$(dirname "$PUBSPEC_FILE")
-          cd "$UI_DIR"
-          if [ ! -d "ios" ]; then
-            flutter create --platforms=ios .
-          fi
-          flutter pub get
-          flutter build ios --release --no-codesign --config-only
-          xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner \
-            -configuration Release -sdk iphoneos \
-            -derivedDataPath build/ios_derived \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
-            build
-          mkdir -p Payload
-          cp -r build/ios_derived/Build/Products/Release-iphoneos/Runner.app Payload/
-          zip -r "$GITHUB_WORKSPACE/EntreToques.ipa" Payload
-
-      - name: Upload IPA artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: ios-ipa
-          path: EntreToques.ipa
-
   publish-release:
     name: Publicar Release en GitHub
-    needs: [build-android, build-ios]
-    if: ${{ !cancelled() && needs.build-android.result == 'success' }}
+    needs: [build-android]
     runs-on: ubuntu-latest
 
     steps:
@@ -106,20 +67,12 @@ jobs:
         with:
           name: android-apk
 
-      - name: Download IPA
-        uses: actions/download-artifact@v4
-        continue-on-error: true
-        with:
-          name: ios-ipa
-
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
           name: EntreToques v1.0.${{ github.run_number }}
           make_latest: true
-          files: |
-            EntreToques.apk
-            EntreToques.ipa
+          files: EntreToques.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
