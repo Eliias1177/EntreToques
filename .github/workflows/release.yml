@@ -78,9 +78,14 @@ jobs:
             flutter create --platforms=ios .
           fi
           flutter pub get
-          flutter build ios --release --no-codesign
+          flutter build ios --release --no-codesign --config-only
+          xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner \
+            -configuration Release -sdk iphoneos \
+            -derivedDataPath build/ios_derived \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build
           mkdir -p Payload
-          cp -r build/ios/iphoneos/*.app Payload/
+          cp -r build/ios_derived/Build/Products/Release-iphoneos/Runner.app Payload/
           zip -r "$GITHUB_WORKSPACE/EntreToques.ipa" Payload
 
       - name: Upload IPA artifact
@@ -92,6 +97,7 @@ jobs:
   publish-release:
     name: Publicar Release en GitHub
     needs: [build-android, build-ios]
+    if: ${{ !cancelled() && needs.build-android.result == 'success' }}
     runs-on: ubuntu-latest
 
     steps:
@@ -102,6 +108,7 @@ jobs:
 
       - name: Download IPA
         uses: actions/download-artifact@v4
+        continue-on-error: true
         with:
           name: ios-ipa
 
