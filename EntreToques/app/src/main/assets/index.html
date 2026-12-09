@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <base href="/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101713">
+  <link rel="manifest" href="./app.webmanifest">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <title>EntreToques · Voleibol</title>
+</head>
+<body>
+  <div id="loading" role="status"><img src="./ball.png" alt="">Abriendo EntreToques…</div>
+  <script type="module">
+    import './bridge.mjs';
+    const script=document.createElement('script');
+    script.src=new URL('flutter_bootstrap.js',document.baseURI).href;
+    document.body.append(script);
+    addEventListener('flutter-first-frame',()=>document.getElementById('loading')?.remove(),{once:true});
+    if ('serviceWorker' in navigator && !['localhost','127.0.0.1','appassets.androidplatform.net'].includes(location.hostname)) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  </script>
+</body></html>

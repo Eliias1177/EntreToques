@@ -1,0 +1,24 @@
+{
+  "scripts": {
+    "tf.min.js": "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js",
+    "tf-backend-wasm.js": "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm@4.22.0/dist/tf-backend-wasm.js",
+    "posenet.min.js": "https://cdn.jsdelivr.net/npm/@tensorflow-models/posenet@2.2.2/dist/posenet.min.js",
+    "ort.wasm.min.js": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.wasm.min.js"
+  },
+  "wasm": {
+    "tfjs-backend-wasm.wasm": "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm@4.22.0/dist/tfjs-backend-wasm.wasm",
+    "tfjs-backend-wasm-simd.wasm": "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm@4.22.0/dist/tfjs-backend-wasm-simd.wasm",
+    "tfjs-backend-wasm-threaded-simd.wasm": "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm@4.22.0/dist/tfjs-backend-wasm-threaded-simd.wasm"
+  },
+  "models": {
+    "pose/model.json": "https://storage.googleapis.com/tfjs-models/savedmodel/posenet/mobilenet/quant2/075/model-stride16.json"
+  },
+  "volleyball": {
+    "ort-wasm-simd-threaded.mjs": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort-wasm-simd-threaded.mjs",
+    "ort-wasm-simd-threaded.wasm": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort-wasm-simd-threaded.wasm",
+    "vball.onnx": "https://raw.githubusercontent.com/asigatchov/fast-volleyball-tracking-inference/v0.1.0/models/VballNetFastV1_seq9_grayscale_233_h288_w512.onnx"
+  },
+  "media": {
+    "mp4box.all.min.js": "https://cdn.jsdelivr.net/npm/mp4box@0.5.4/dist/mp4box.all.min.js"
+  }
+}
